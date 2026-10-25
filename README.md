@@ -2,7 +2,7 @@
 ![Blender Version](https://img.shields.io/badge/Blender-4.0.0-green.svg)
 ![QHDRIC Version](https://img.shields.io/badge/QHDRIC-3.0.3-blue.svg)
 
-### Cycles up to 5.1.2 | V-Ray up to 5.0.1 (7.10.00) | Octane up to 5.1.2 (31.9) ###
+### Cycles up to 5.2.2 | V-Ray up to 5.0.1 (7.10.00) | Octane up to 5.1.2 (31.9) ###
 
 ![image](https://github.com/user-attachments/assets/f34ccf54-7e65-4dcb-8173-7b43ba369ea8)
 
@@ -405,7 +405,7 @@ When set to V-Ray and the HDRI System is initialized:
 ##
 ## Requirements
 
-- Blender v4.0.0 - v5.1.2
+- Blender v4.0.0 - v5.2.2
 - Supported Operation Systems & Render Engine
      - Windows 10/11: Cycles, V-Ray, Octane
      - Linux: Cycles, Octane

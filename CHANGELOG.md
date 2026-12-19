@@ -1,5 +1,14 @@
 # QUICK HDRI CONTROLS CHANGELOG
 
+## 19-12-26:  Quick HDRI Controls: v3.0.4 (alpha)
+### Information ⚠️:
+• I do not personally use V-Ray or Octane as a primary render engine. If things could be setup in a different way, don't hesitate to let me know.
+
+
+### Fixes 🛠️:
+• Fixed initialization issue for V-Ray - Updated to V-Ray v7.50.00 (Blender 5.3.1)
+##
+
 ## 13-07-26:  Quick HDRI Controls: v3.0.3 (alpha)
 ### Information ⚠️:
 • I do not personally use V-Ray or Octane as a primary render engine. If things could be setup in a different way, don't hesitate to let me know.

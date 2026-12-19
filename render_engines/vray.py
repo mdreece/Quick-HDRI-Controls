@@ -20,7 +20,6 @@ from ..utils import get_hdri_previews, create_hdri_proxy
 from ..core import original_paths
 
 # Re-export common functions with local references
-# to maintain compatibility with existing code
 generate_previews = hdri_management.generate_previews
 has_hdri_files = hdri_management.has_hdri_files
 has_active_hdri = hdri_management.has_active_hdri
@@ -151,7 +150,10 @@ def ensure_vray_setup():
         # Append V-Ray collection from consolidated support file
         # NOTE: vray.py lives directly inside the addon folder, so a single dirname()
         # gives the addon root (a second dirname() would land one level too high).
-        addon_dir = os.path.dirname(os.path.realpath(__file__))
+        here = os.path.dirname(os.path.realpath(__file__))
+        addon_dir = os.path.dirname(here)
+        if not os.path.isdir(os.path.join(addon_dir, "misc")) and os.path.isdir(os.path.join(here, "misc")):
+            addon_dir = here
         support_file = os.path.join(addon_dir, "misc", "support.blend")
 
         # Ensure the support file exists
@@ -245,7 +247,7 @@ def ensure_world_nodes():
 
 
 def setup_hdri_system(context):
-    """Set up the V-Ray HDRI system - FIXED COLOR TRANSFORM"""
+    """Set up the V-Ray HDRI system"""
     addon_name = __package__.split('.')[0]
     preferences = context.preferences.addons[addon_name].preferences
     hdri_settings = context.scene.hdri_settings
@@ -266,25 +268,16 @@ def setup_hdri_system(context):
         context.scene.render.engine = 'VRAY_RENDER_RT'
         return {'INFO'}, "Render engine switched to V-Ray"
 
-    # FIXED: Set the view transform to AgX properly
-    try:
-        # Check if 'AgX' is available in the view transform options
-        available_transforms = [item.identifier for item in context.scene.view_settings.bl_rna.properties['view_transform'].enum_items]
-        print(f"V-Ray: Available view transforms: {available_transforms}")
+    # This only runs on initialize.
+    view_settings = context.scene.view_settings
+    for transform in ('AgX', 'Standard'):
+        try:
+            view_settings.view_transform = transform
+            print(f"V-Ray: View transform set to {transform}")
+            break
+        except TypeError:
+            print(f"V-Ray: View transform '{transform}' not available in this OCIO config")
 
-        if 'AgX' in available_transforms:
-            context.scene.view_settings.view_transform = 'AgX'
-            print("V-Ray: Successfully set view transform to AgX")
-        elif 'Standard' in available_transforms:
-            # Fallback to Standard if AgX is not available
-            context.scene.view_settings.view_transform = 'Standard'
-            print("V-Ray: AgX not available, set view transform to Standard")
-        else:
-            print("V-Ray: Neither AgX nor Standard view transform available")
-    except Exception as e:
-        print(f"V-Ray: Error setting view transform: {str(e)}")
-
-    # Rest of the function remains the same...
     # Verify HDRI directory exists and is accessible
     if not preferences.hdri_directory or not os.path.exists(preferences.hdri_directory):
         return {'ERROR'}, "HDRI directory not found. Please select a valid directory in preferences."

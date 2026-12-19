@@ -1,6 +1,6 @@
 # Quick HDRI Controls | Cycles | Octane | V-Ray | v3.0.4
-![Blender Version](https://img.shields.io/badge/Blender-4.0.0-green.svg)
-![QHDRIC Version](https://img.shields.io/badge/QHDRIC-3.0.3-blue.svg)
+![Blender Version](https://img.shields.io/badge/Blender-4.2.0-green.svg)
+![QHDRIC Version](https://img.shields.io/badge/QHDRIC-3.0.4-blue.svg)
 
 ### Cycles up to 5.3.1 | V-Ray up to 5.3.1 (7.50.00) | Octane up to 5.1.2 (31.9) ###
 
